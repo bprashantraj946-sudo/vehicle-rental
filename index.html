@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveEasy | Vehicle Rental Platform</title>
+    <!-- Linking External CSS (Unit 3) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation Bar (Units 1 & 2: Semantic Tags) -->
+    <header id="home">
+        <div class="logo">
+            <h1>DriveEasy Rentals</h1>
+            <p>Affordable Cars &amp; Bikes on Rent</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#fleet">Vehicles</a></li>
+                <li><a href="#pricing">Tariff Table</a></li>
+                <li><a href="#booking">Book Now</a></li>
+                <li><button id="themeBtn" onclick="toggleTheme()">Dark Mode</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Banner Section -->
+    <section class="hero">
+        <h2>Rent Your Perfect Ride Today</h2>
+        <p>Choose from hatchbacks, SUVs, sedans, and two-wheelers with transparent daily pricing.</p>
+        <a href="#booking" class="btn-primary">Book a Vehicle</a>
+    </section>
+
+    <main>
+        <!-- Vehicle Fleet Section (Unit 4: CSS Grid Layout) -->
+        <section id="fleet" class="container">
+            <h2 class="section-title">Our Available Fleet</h2>
+            <div class="vehicle-grid">
+
+                <!-- Vehicle Card 1 -->
+                <article class="card">
+                    <!-- Replace src with local image e.g., "images/swift.jpg" if needed -->
+                    <img src="https://placehold.co/400x220/1e293b/ffffff?text=Maruti+Swift" alt="Maruti Swift">
+                    <h3>Maruti Swift</h3>
+                    <p>Type: Hatchback | 5 Seater | Petrol</p>
+                    <p class="price">₹1,200 / day</p>
+                    <button class="btn-select" onclick="selectVehicle('swift')">Select Vehicle</button>
+                </article>
+
+                <!-- Vehicle Card 2 -->
+                <article class="card">
+                    <img src="https://placehold.co/400x220/1e293b/ffffff?text=Mahindra+Thar" alt="Mahindra Thar">
+                    <h3>Mahindra Thar</h3>
+                    <p>Type: SUV | 4 Seater | Diesel 4x4</p>
+                    <p class="price">₹2,500 / day</p>
+                    <button class="btn-select" onclick="selectVehicle('thar')">Select Vehicle</button>
+                </article>
+
+                <!-- Vehicle Card 3 -->
+                <article class="card">
+                    <img src="https://placehold.co/400x220/1e293b/ffffff?text=Honda+City" alt="Honda City">
+                    <h3>Honda City</h3>
+                    <p>Type: Sedan | 5 Seater | Petrol</p>
+                    <p class="price">₹1,800 / day</p>
+                    <button class="btn-select" onclick="selectVehicle('city')">Select Vehicle</button>
+                </article>
+
+                <!-- Vehicle Card 4 -->
+                <article class="card">
+                    <img src="https://placehold.co/400x220/1e293b/ffffff?text=Royal+Enfield+350" alt="Royal Enfield 350">
+                    <h3>Royal Enfield Classic 350</h3>
+                    <p>Type: Cruiser Bike | 2 Seater | Petrol</p>
+                    <p class="price">₹800 / day</p>
+                    <button class="btn-select" onclick="selectVehicle('re350')">Select Vehicle</button>
+                </article>
+
+                <!-- Vehicle Card 5 -->
+                <article class="card">
+                    <img src="https://placehold.co/400x220/1e293b/ffffff?text=Honda+Activa" alt="Honda Activa">
+                    <h3>Honda Activa 6G</h3>
+                    <p>Type: Scooter | 2 Seater | Petrol</p>
+                    <p class="price">₹400 / day</p>
+                    <button class="btn-select" onclick="selectVehicle('activa')">Select Vehicle</button>
+                </article>
+
+                <!-- Vehicle Card 6 -->
+                <article class="card">
+                    <img src="https://placehold.co/400x220/1e293b/ffffff?text=Tata+Nexon+EV" alt="Tata Nexon EV">
+                    <h3>Tata Nexon EV</h3>
+                    <p>Type: Compact SUV | 5 Seater | Electric</p>
+                    <p class="price">₹2,000 / day</p>
+                    <button class="btn-select" onclick="selectVehicle('nexon')">Select Vehicle</button>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Pricing Table Section (Unit 4: HTML Table with colspan) -->
+        <section id="pricing" class="container">
+            <h2 class="section-title">Rental Tariff &amp; Security Deposit</h2>
+            <table class="tariff-table">
+                <thead>
+                    <tr>
+                        <th>Vehicle Model</th>
+                        <th>Category</th>
+                        <th>Daily Rate (₹)</th>
+                        <th>Refundable Deposit (₹)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Maruti Swift</td>
+                        <td>Hatchback</td>
+                        <td>1,200</td>
+                        <td>3,000</td>
+                    </tr>
+                    <tr>
+                        <td>Mahindra Thar</td>
+                        <td>SUV</td>
+                        <td>2,500</td>
+                        <td>5,000</td>
+                    </tr>
+                    <tr>
+                        <td>Honda City</td>
+                        <td>Sedan</td>
+                        <td>1,800</td>
+                        <td>4,000</td>
+                    </tr>
+                    <tr>
+                        <td>Royal Enfield Classic 350</td>
+                        <td>Bike</td>
+                        <td>800</td>
+                        <td>1,500</td>
+                    </tr>
+                    <tr>
+                        <td>Honda Activa 6G</td>
+                        <td>Scooter</td>
+                        <td>400</td>
+                        <td>1,000</td>
+                    </tr>
+                    <tr>
+                        <td>Tata Nexon EV</td>
+                        <td>Electric SUV</td>
+                        <td>2,000</td>
+                        <td>4,000</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <!-- Using colspan to merge cells across all 4 columns -->
+                        <td colspan="4">Note: Valid Driving License and Aadhaar Card are mandatory at the time of pickup.</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+
+        <!-- Booking Form Section (Units 4, 5 & 6: Form + Validation + DOM) -->
+        <section id="booking" class="container">
+            <h2 class="section-title">Book Your Vehicle</h2>
+
+            <form id="bookingForm" onsubmit="return validateForm()">
+                <div class="form-group">
+                    <label for="fullName">Full Name:</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address:</label>
+                    <input type="text" id="email" placeholder="example@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number (10 digits):</label>
+                    <input type="text" id="phone" placeholder="9876543210">
+                </div>
+
+                <div class="form-group">
+                    <label for="vehicleSelect">Choose Vehicle:</label>
+                    <select id="vehicleSelect" onchange="calculateCost()">
+                        <option value="">-- Select a Vehicle --</option>
+                        <option value="swift">Maruti Swift (₹1,200/day)</option>
+                        <option value="thar">Mahindra Thar (₹2,500/day)</option>
+                        <option value="city">Honda City (₹1,800/day)</option>
+                        <option value="re350">Royal Enfield Classic 350 (₹800/day)</option>
+                        <option value="activa">Honda Activa 6G (₹400/day)</option>
+                        <option value="nexon">Tata Nexon EV (₹2,000/day)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="days">Number of Rental Days:</label>
+                    <input type="number" id="days" min="1" max="30" value="1" oninput="calculateCost()">
+                </div>
+
+                <div class="form-group">
+                    <label>Drive Option:</label>
+                    <div class="inline-options">
+                        <input type="radio" id="selfDrive" name="driveOption" value="self" checked onchange="calculateCost()">
+                        <label for="selfDrive">Self Drive (Free)</label>
+
+                        <input type="radio" id="withDriver" name="driveOption" value="driver" onchange="calculateCost()">
+                        <label for="withDriver">With Driver (+₹500/day)</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Optional Add-on:</label>
+                    <div class="inline-options">
+                        <input type="checkbox" id="insurance" onchange="calculateCost()">
+                        <label for="insurance">Damage Protection Insurance (+₹300 flat)</label>
+                    </div>
+                </div>
+
+                <!-- Live Price Estimator Output (Unit 6: DOM Manipulation) -->
+                <div id="estimateBox">
+                    Estimated Total: <strong>₹0</strong>
+                </div>
+
+                <!-- Validation Error Message Container -->
+                <p id="errorMsg"></p>
+
+                <button type="submit" class="btn-submit">Confirm Booking</button>
+            </form>
+
+            <!-- Booking Receipt Display (Hidden until form is validly submitted) -->
+            <div id="receiptBox"></div>
+        </section>
+    </main>
+
+    <!-- Footer (Unit 2: Semantic Tag) -->
+    <footer>
+        <p>&copy; 2026 DriveEasy Vehicle Rental Platform | CSE 326 Academic Project</p>
+    </footer>
+
+    <!-- Linking External JavaScript (Unit 5) -->
+    <script src="script.js"></script>
+</body>
+</html>
