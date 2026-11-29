@@ -1,240 +1,253 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DriveEasy | Vehicle Rental Platform</title>
-    <!-- Linking External CSS (Unit 3) -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DriveEasy | Vehicle Rental Platform</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-    <!-- Header & Navigation Bar (Units 1 & 2: Semantic Tags) -->
-    <header id="home">
-        <div class="logo">
-            <h1>DriveEasy Rentals</h1>
-            <p>Affordable Cars &amp; Bikes on Rent</p>
-        </div>
-        <nav>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#fleet">Vehicles</a></li>
-                <li><a href="#pricing">Tariff Table</a></li>
-                <li><a href="#booking">Book Now</a></li>
-                <li><button id="themeBtn" onclick="toggleTheme()">Dark Mode</button></li>
-            </ul>
-        </nav>
-    </header>
+  <!-- Notification Banner -->
+  <div id="notification-bar" class="notification hidden"></div>
 
-    <!-- Hero Banner Section -->
-    <section class="hero">
-        <h2>Rent Your Perfect Ride Today</h2>
-        <p>Choose from hatchbacks, SUVs, sedans, and two-wheelers with transparent daily pricing.</p>
-        <a href="#booking" class="btn-primary">Book a Vehicle</a>
-    </section>
+  <!-- Navigation Bar -->
+  <header>
+    <div class="logo">
+      <h1>DriveEasy Rentals</h1>
+      <p>Affordable Cars &amp; Bikes on Rent</p>
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#vehicles">Vehicles</a>
+      <a href="#tariff">Tariff</a>
+      <a href="#book">Book Now</a>
+      <a href="#my-bookings">My Bookings</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#admin" id="admin-nav-btn">Admin Panel</a>
+      <button id="auth-btn" class="nav-btn">Login / Register</button>
+      <button id="dark-mode-btn" class="nav-btn">Dark Mode</button>
+    </nav>
+  </header>
 
-    <main>
-        <!-- Vehicle Fleet Section (Unit 4: CSS Grid Layout) -->
-        <section id="fleet" class="container">
-            <h2 class="section-title">Our Available Fleet</h2>
-            <div class="vehicle-grid">
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <h2>Rent Your Perfect Ride Today</h2>
+    <p>Choose from hatchbacks, SUVs, sedans, and two-wheelers with transparent daily pricing and instant availability.</p>
+    <a href="#book" class="btn">Book a Vehicle</a>
+  </section>
 
-                <!-- Vehicle Card 1 -->
-                <article class="card">
-                    <!-- Replace src with local image e.g., "images/swift.jpg" if needed -->
-                    <img src="https://placehold.co/400x220/1e293b/ffffff?text=Maruti+Swift" alt="Maruti Swift">
-                    <h3>Maruti Swift</h3>
-                    <p>Type: Hatchback | 5 Seater | Petrol</p>
-                    <p class="price">₹1,200 / day</p>
-                    <button class="btn-select" onclick="selectVehicle('swift')">Select Vehicle</button>
-                </article>
+  <!-- Available Fleet & Category Filters -->
+  <section id="vehicles" class="section">
+    <h2>Our Available Fleet</h2>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterVehicles('All', this)">All</button>
+      <button class="filter-btn" onclick="filterVehicles('Car', this)">Cars</button>
+      <button class="filter-btn" onclick="filterVehicles('Bike', this)">Bikes</button>
+      <button class="filter-btn" onclick="filterVehicles('Scooter', this)">Scooters</button>
+      <button class="filter-btn" onclick="filterVehicles('EV', this)">Electric (EV)</button>
+    </div>
+    <div id="vehicle-grid" class="grid"></div>
+  </section>
 
-                <!-- Vehicle Card 2 -->
-                <article class="card">
-                    <img src="https://placehold.co/400x220/1e293b/ffffff?text=Mahindra+Thar" alt="Mahindra Thar">
-                    <h3>Mahindra Thar</h3>
-                    <p>Type: SUV | 4 Seater | Diesel 4x4</p>
-                    <p class="price">₹2,500 / day</p>
-                    <button class="btn-select" onclick="selectVehicle('thar')">Select Vehicle</button>
-                </article>
+  <!-- Rental Tariff & Security Deposit Table -->
+  <section id="tariff" class="section">
+    <h2>Rental Tariff &amp; Security Deposit</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Vehicle Model</th>
+            <th>Category</th>
+            <th>Daily Rate (₹)</th>
+            <th>Refundable Deposit (₹)</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="tariff-body"></tbody>
+      </table>
+    </div>
+    <p class="note">Note: Valid Driving License and Aadhaar Card are mandatory at the time of pickup.</p>
+  </section>
 
-                <!-- Vehicle Card 3 -->
-                <article class="card">
-                    <img src="https://placehold.co/400x220/1e293b/ffffff?text=Honda+City" alt="Honda City">
-                    <h3>Honda City</h3>
-                    <p>Type: Sedan | 5 Seater | Petrol</p>
-                    <p class="price">₹1,800 / day</p>
-                    <button class="btn-select" onclick="selectVehicle('city')">Select Vehicle</button>
-                </article>
+  <!-- Booking & Payment Form -->
+  <section id="book" class="section">
+    <h2>Book Your Vehicle</h2>
+    <form id="booking-form" class="card-form">
+      <label>Full Name
+        <input type="text" id="full-name" required placeholder="Enter your full name" />
+      </label>
 
-                <!-- Vehicle Card 4 -->
-                <article class="card">
-                    <img src="https://placehold.co/400x220/1e293b/ffffff?text=Royal+Enfield+350" alt="Royal Enfield 350">
-                    <h3>Royal Enfield Classic 350</h3>
-                    <p>Type: Cruiser Bike | 2 Seater | Petrol</p>
-                    <p class="price">₹800 / day</p>
-                    <button class="btn-select" onclick="selectVehicle('re350')">Select Vehicle</button>
-                </article>
+      <label>Email Address
+        <input type="email" id="email" required placeholder="you@example.com" />
+      </label>
 
-                <!-- Vehicle Card 5 -->
-                <article class="card">
-                    <img src="https://placehold.co/400x220/1e293b/ffffff?text=Honda+Activa" alt="Honda Activa">
-                    <h3>Honda Activa 6G</h3>
-                    <p>Type: Scooter | 2 Seater | Petrol</p>
-                    <p class="price">₹400 / day</p>
-                    <button class="btn-select" onclick="selectVehicle('activa')">Select Vehicle</button>
-                </article>
+      <label>Phone Number (10 digits)
+        <input type="tel" id="phone" required pattern="[0-9]{10}" placeholder="9876543210" />
+      </label>
 
-                <!-- Vehicle Card 6 -->
-                <article class="card">
-                    <img src="https://placehold.co/400x220/1e293b/ffffff?text=Tata+Nexon+EV" alt="Tata Nexon EV">
-                    <h3>Tata Nexon EV</h3>
-                    <p>Type: Compact SUV | 5 Seater | Electric</p>
-                    <p class="price">₹2,000 / day</p>
-                    <button class="btn-select" onclick="selectVehicle('nexon')">Select Vehicle</button>
-                </article>
+      <label>Choose Vehicle
+        <select id="vehicle-select" required></select>
+      </label>
 
-            </div>
-        </section>
+      <div class="row">
+        <label>Pickup Date
+          <input type="date" id="pickup-date" required />
+        </label>
+        <label>Return Date
+          <input type="date" id="return-date" required />
+        </label>
+      </div>
+      <p class="small-info">Rental Duration: <strong id="days-display">1</strong> day(s)</p>
 
-        <!-- Pricing Table Section (Unit 4: HTML Table with colspan) -->
-        <section id="pricing" class="container">
-            <h2 class="section-title">Rental Tariff &amp; Security Deposit</h2>
-            <table class="tariff-table">
-                <thead>
-                    <tr>
-                        <th>Vehicle Model</th>
-                        <th>Category</th>
-                        <th>Daily Rate (₹)</th>
-                        <th>Refundable Deposit (₹)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Maruti Swift</td>
-                        <td>Hatchback</td>
-                        <td>1,200</td>
-                        <td>3,000</td>
-                    </tr>
-                    <tr>
-                        <td>Mahindra Thar</td>
-                        <td>SUV</td>
-                        <td>2,500</td>
-                        <td>5,000</td>
-                    </tr>
-                    <tr>
-                        <td>Honda City</td>
-                        <td>Sedan</td>
-                        <td>1,800</td>
-                        <td>4,000</td>
-                    </tr>
-                    <tr>
-                        <td>Royal Enfield Classic 350</td>
-                        <td>Bike</td>
-                        <td>800</td>
-                        <td>1,500</td>
-                    </tr>
-                    <tr>
-                        <td>Honda Activa 6G</td>
-                        <td>Scooter</td>
-                        <td>400</td>
-                        <td>1,000</td>
-                    </tr>
-                    <tr>
-                        <td>Tata Nexon EV</td>
-                        <td>Electric SUV</td>
-                        <td>2,000</td>
-                        <td>4,000</td>
-                    </tr>
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <!-- Using colspan to merge cells across all 4 columns -->
-                        <td colspan="4">Note: Valid Driving License and Aadhaar Card are mandatory at the time of pickup.</td>
-                    </tr>
-                </tfoot>
-            </table>
-        </section>
+      <div class="radio-group">
+        <span>Drive Option:</span>
+        <label><input type="radio" name="driver" value="0" checked /> Self Drive (Free)</label>
+        <label><input type="radio" name="driver" value="500" /> With Driver (+₹500/day)</label>
+      </div>
 
-        <!-- Booking Form Section (Units 4, 5 & 6: Form + Validation + DOM) -->
-        <section id="booking" class="container">
-            <h2 class="section-title">Book Your Vehicle</h2>
+      <label class="checkbox-label">
+        <input type="checkbox" id="insurance" />
+        Damage Protection Insurance (+₹300 flat)
+      </label>
 
-            <form id="bookingForm" onsubmit="return validateForm()">
-                <div class="form-group">
-                    <label for="fullName">Full Name:</label>
-                    <input type="text" id="fullName" placeholder="Enter your full name">
-                </div>
+      <label>Payment Method
+        <select id="payment-method" required>
+          <option value="UPI">UPI (GPay / PhonePe / Paytm)</option>
+          <option value="Card">Debit / Credit Card</option>
+          <option value="Pay at Pickup">Pay at Pickup</option>
+        </select>
+      </label>
 
-                <div class="form-group">
-                    <label for="email">Email Address:</label>
-                    <input type="text" id="email" placeholder="example@email.com">
-                </div>
+      <div class="total-box">
+        Estimated Total: <strong id="total-price">₹0</strong>
+      </div>
 
-                <div class="form-group">
-                    <label for="phone">Phone Number (10 digits):</label>
-                    <input type="text" id="phone" placeholder="9876543210">
-                </div>
+      <button type="submit" class="btn">Confirm &amp; Pay</button>
+    </form>
+  </section>
 
-                <div class="form-group">
-                    <label for="vehicleSelect">Choose Vehicle:</label>
-                    <select id="vehicleSelect" onchange="calculateCost()">
-                        <option value="">-- Select a Vehicle --</option>
-                        <option value="swift">Maruti Swift (₹1,200/day)</option>
-                        <option value="thar">Mahindra Thar (₹2,500/day)</option>
-                        <option value="city">Honda City (₹1,800/day)</option>
-                        <option value="re350">Royal Enfield Classic 350 (₹800/day)</option>
-                        <option value="activa">Honda Activa 6G (₹400/day)</option>
-                        <option value="nexon">Tata Nexon EV (₹2,000/day)</option>
-                    </select>
-                </div>
+  <!-- My Bookings & Status Tracker -->
+  <section id="my-bookings" class="section">
+    <h2>My Bookings &amp; Rental Status</h2>
+    <div class="search-bar">
+      <input type="text" id="track-input" placeholder="Search by Booking ID or Phone Number..." />
+      <button class="btn-small" onclick="renderBookings()">Track</button>
+    </div>
+    <div id="bookings-list" class="grid"></div>
+  </section>
 
-                <div class="form-group">
-                    <label for="days">Number of Rental Days:</label>
-                    <input type="number" id="days" min="1" max="30" value="1" oninput="calculateCost()">
-                </div>
+  <!-- Customer Reviews -->
+  <section id="reviews" class="section">
+    <h2>Customer Reviews</h2>
+    <div id="reviews-list" class="grid"></div>
 
-                <div class="form-group">
-                    <label>Drive Option:</label>
-                    <div class="inline-options">
-                        <input type="radio" id="selfDrive" name="driveOption" value="self" checked onchange="calculateCost()">
-                        <label for="selfDrive">Self Drive (Free)</label>
+    <form id="review-form" class="card-form" style="margin-top: 24px;">
+      <h3>Leave a Review</h3>
+      <label>Your Name
+        <input type="text" id="review-name" required placeholder="Your name" />
+      </label>
+      <label>Rating
+        <select id="review-rating">
+          <option value="5">★★★★★ (5/5)</option>
+          <option value="4">★★★★☆ (4/5)</option>
+          <option value="3">★★★☆☆ (3/5)</option>
+          <option value="2">★★☆☆☆ (2/5)</option>
+          <option value="1">★☆☆☆☆ (1/5)</option>
+        </select>
+      </label>
+      <label>Review Comment
+        <textarea id="review-text" rows="3" required placeholder="Share your rental experience..."></textarea>
+      </label>
+      <button type="submit" class="btn">Submit Review</button>
+    </form>
+  </section>
 
-                        <input type="radio" id="withDriver" name="driveOption" value="driver" onchange="calculateCost()">
-                        <label for="withDriver">With Driver (+₹500/day)</label>
-                    </div>
-                </div>
+  <!-- Admin / Rental Provider Dashboard -->
+  <section id="admin" class="section admin-box">
+    <h2>Admin &amp; Fleet Provider Dashboard</h2>
+    <p class="small-info">Manage vehicle listings, availability, maintenance schedules, and customer bookings.</p>
 
-                <div class="form-group">
-                    <label>Optional Add-on:</label>
-                    <div class="inline-options">
-                        <input type="checkbox" id="insurance" onchange="calculateCost()">
-                        <label for="insurance">Damage Protection Insurance (+₹300 flat)</label>
-                    </div>
-                </div>
+    <!-- Add New Vehicle -->
+    <form id="add-vehicle-form" class="card-form" style="margin-bottom: 24px;">
+      <h3>Add New Vehicle to Fleet</h3>
+      <div class="row">
+        <label>Model Name <input type="text" id="new-name" required placeholder="e.g., Hyundai Creta" /></label>
+        <label>Category
+          <select id="new-category">
+            <option value="Car">Car</option>
+            <option value="Bike">Bike</option>
+            <option value="Scooter">Scooter</option>
+            <option value="EV">EV</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Specs <input type="text" id="new-specs" required placeholder="SUV | 5 Seater | Petrol" /></label>
+        <label>Daily Rate (₹) <input type="number" id="new-rate" required min="100" /></label>
+        <label>Deposit (₹) <input type="number" id="new-deposit" required min="500" /></label>
+      </div>
+      <button type="submit" class="btn">Add Vehicle</button>
+    </form>
 
-                <!-- Live Price Estimator Output (Unit 6: DOM Manipulation) -->
-                <div id="estimateBox">
-                    Estimated Total: <strong>₹0</strong>
-                </div>
+    <!-- Fleet & Maintenance Management -->
+    <h3>Fleet Availability &amp; Maintenance Records</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Vehicle</th>
+            <th>Status</th>
+            <th>Last Maintenance Note</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="admin-fleet-body"></tbody>
+      </table>
+    </div>
 
-                <!-- Validation Error Message Container -->
-                <p id="errorMsg"></p>
+    <!-- All Customer Bookings Management -->
+    <h3 style="margin-top: 24px;">Manage Customer Bookings</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Customer</th>
+            <th>Vehicle &amp; Dates</th>
+            <th>Total &amp; Payment</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="admin-bookings-body"></tbody>
+      </table>
+    </div>
+  </section>
 
-                <button type="submit" class="btn-submit">Confirm Booking</button>
-            </form>
+  <!-- Login / Register Modal -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeAuthModal()">&times;</span>
+      <h3 id="auth-title">User Login / Registration</h3>
+      <form id="auth-form">
+        <label>Full Name
+          <input type="text" id="auth-name" required placeholder="Enter your name" />
+        </label>
+        <label>Email
+          <input type="email" id="auth-email" required placeholder="you@example.com" />
+        </label>
+        <label>Password
+          <input type="password" id="auth-password" required placeholder="Enter password" />
+        </label>
+        <button type="submit" class="btn">Continue</button>
+      </form>
+    </div>
+  </div>
 
-            <!-- Booking Receipt Display (Hidden until form is validly submitted) -->
-            <div id="receiptBox"></div>
-        </section>
-    </main>
+  <footer>
+    <p>&copy; 2026 DriveEasy Vehicle Rental Platform | CSE 326 Academic Project</p>
+  </footer>
 
-    <!-- Footer (Unit 2: Semantic Tag) -->
-    <footer>
-        <p>&copy; 2026 DriveEasy Vehicle Rental Platform | CSE 326 Academic Project</p>
-    </footer>
-
-    <!-- Linking External JavaScript (Unit 5) -->
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
